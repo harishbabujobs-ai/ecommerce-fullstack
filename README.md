@@ -2,6 +2,19 @@
 
 A beginner-friendly REST API built with Python 3.12+, FastAPI, SQLAlchemy, SQLite, Alembic, Pydantic, JWT authentication, and pytest. The code separates HTTP handling, business rules, database queries, and persistence so the project can grow without putting everything in one file.
 
+## Live Demo & Screenshots
+
+The deployed service is available at [https://ecommerce-fullstack-dm4r.onrender.com](https://ecommerce-fullstack-dm4r.onrender.com).
+
+- API documentation: [Swagger UI](https://ecommerce-fullstack-dm4r.onrender.com/docs)
+- Alternative documentation: [ReDoc](https://ecommerce-fullstack-dm4r.onrender.com/redoc)
+- Health check: [https://ecommerce-fullstack-dm4r.onrender.com/health](https://ecommerce-fullstack-dm4r.onrender.com/health)
+- API v1 base path: `https://ecommerce-fullstack-dm4r.onrender.com/api/v1`
+
+| Swagger UI | ReDoc |
+| --- | --- |
+| [![Swagger UI screenshot](docs/screenshots/swagger-ui.png)](https://ecommerce-fullstack-dm4r.onrender.com/docs) | [![ReDoc screenshot](docs/screenshots/redoc.png)](https://ecommerce-fullstack-dm4r.onrender.com/redoc) |
+
 ## Run Locally
 
 From the project root on macOS/Linux:
@@ -24,13 +37,27 @@ Set a long random `SECRET_KEY` in `.env` before using real accounts. For an admi
 
 Use **Try it out** in Swagger. Register, log in, select **Authorize**, enter the access token, and try the protected endpoints. Stop the local server with `Ctrl+C`. `--reload` is for development, not production.
 
+For a complete architectural and API reference, read [Project Documentation](docs/project-documentation.md).
+
 For a step-by-step, beginner-level walkthrough of account registration, login, and using the access token, read [Registration and Login: A Beginner's Guide](docs/registration-and-login-for-beginners.md).
 
-## Screenshots
+## Use Neon PostgreSQL
 
-| Swagger UI | ReDoc |
-| --- | --- |
-| ![Swagger UI interactive API documentation](docs/screenshots/swagger-ui.png) | ![ReDoc API reference](docs/screenshots/redoc.png) |
+The project can use Neon instead of the default local SQLite database. Neon CLI stores its connection settings in `.env`, which is ignored by Git. The app reads `DATABASE_URL` from that file. Keep `.env` private and do not replace it with `.env.example` after linking Neon unless you intend to switch back to SQLite.
+
+Install the Python dependencies, including the PostgreSQL driver:
+
+```bash
+pip install -r requirements.txt
+```
+
+Apply the project schema to the currently selected Neon branch:
+
+```bash
+alembic upgrade head
+```
+
+The migration creates the ecommerce tables in Neon. Neon CLI configuration is in `neon.ts`; this config describes Neon services and is separate from deploying the FastAPI application.
 
 ## Project Layout
 
