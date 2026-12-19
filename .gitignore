@@ -33,3 +33,4 @@ ios/build/
 
 # Logs
 *.log
+.neon
