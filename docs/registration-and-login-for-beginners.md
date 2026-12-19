@@ -235,8 +235,10 @@ Errors use a JSON shape like this:
 
 React or React Native sends the same information as Swagger. This example registers, logs in, then asks for the private profile:
 
+The example uses the deployed Render API. For local development, replace the base URL with `http://127.0.0.1:8000/api/v1`.
+
 ```javascript
-const api = "http://127.0.0.1:8000/api/v1";
+const api = "https://ecommerce-fullstack-dm4r.onrender.com/api/v1";
 
 const signupResponse = await fetch(`${api}/auth/register`, {
   method: "POST",
@@ -263,7 +265,7 @@ const profileResponse = await fetch(`${api}/users/me`, {
 const myProfile = await profileResponse.json();
 ```
 
-The signup/login requests use `POST` because they send information to the server. The profile request uses `GET` because it reads information. The token goes in a header, not in the URL. A real app should put the token in secure storage and should not print it to logs. When using a physical phone, replace `127.0.0.1` with your computer's local network address.
+The signup/login requests use `POST` because they send information to the server. The profile request uses `GET` because it reads information. The token goes in a header, not in the URL. A real app should put the token in secure storage and should not print it to logs. When testing a local server from a physical phone, use your computer's local network address instead of `127.0.0.1`.
 
 ## Remember These Three Things
 

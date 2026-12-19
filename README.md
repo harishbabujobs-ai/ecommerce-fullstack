@@ -191,8 +191,10 @@ Errors use a stable envelope, for example `{"error":{"status":409,"message":"Req
 
 HTTP methods describe actions: `GET` reads, `POST` creates/actions, `PUT` updates profile/product/category, and `PATCH` changes selected fields such as quantity/status. JSON bodies carry input; JSON responses carry data. The bearer header proves the user's identity. Keep the token in an appropriate secure storage mechanism for your platform; never hard-code it or log it.
 
+These examples use the deployed Render API. For local development, change the base URL to `http://127.0.0.1:8000/api/v1`.
+
 ```javascript
-const api = "http://127.0.0.1:8000/api/v1";
+const api = "https://ecommerce-fullstack-dm4r.onrender.com/api/v1";
 
 async function request(path, { token, ...options } = {}) {
   const response = await fetch(`${api}${path}`, {

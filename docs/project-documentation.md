@@ -605,7 +605,7 @@ HTTP clients should use JSON request bodies and a bearer token for protected ope
 Example JavaScript flow:
 
 ```javascript
-const api = "http://127.0.0.1:8000/api/v1";
+const api = "https://ecommerce-fullstack-dm4r.onrender.com/api/v1";
 
 async function request(path, options = {}) {
   const response = await fetch(`${api}${path}`, {
@@ -627,6 +627,8 @@ async function request(path, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 ```
+
+This example uses the deployed Render API. For local development, set `api` to `http://127.0.0.1:8000/api/v1`.
 
 A frontend should:
 
